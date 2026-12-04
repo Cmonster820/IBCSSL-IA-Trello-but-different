@@ -4,7 +4,7 @@ import java.util.*;
 public class TaskCategory {
     protected String name;
     protected ArrayList<Task> tasks;
-    private Project p;
+    private final Project p;
 
     public TaskCategory(String name, ArrayList<Task> tasks, Project p){
         this.name = name;
@@ -34,9 +34,9 @@ public class TaskCategory {
     private String escape(String in) {return in.replace("\r\n", "[NEWLINE]").replace("\n", "[NEWLINE]");}
     @Override
     public String toString(){
-        ArrayList<String> nTasks = new ArrayList<String>();
-        for(Task t:tasks)
-            nTasks.add(t.name);
+        //ArrayList<String> nTasks = new ArrayList<String>();
+        //for(Task t:tasks)
+        //    nTasks.add(t.name);
         return escape("{CATEGORY:{"+name+"}}")+"\n";
     }
 }
