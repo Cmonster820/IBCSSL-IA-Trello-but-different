@@ -19,7 +19,7 @@ public class Project {
         this.timeCreated=timeCreated;
         this.lastModified = lastModified;
         this.names = names;
-        this.tags = tags
+        this.tags = tags;
     }
     public Project(String name, String description) {
         this.name = name;
@@ -82,15 +82,15 @@ public class Project {
         ArrayList<String> nCats = new ArrayList<String>();
         for(TaskCategory c:categories)
             nCats.add(c.name);
-        ArrayList<TaskTag> nTags = new ArrayList<String>();
+        ArrayList<String> nTags = new ArrayList<String>();
         for(TaskTag t:tags)
             nTags.add(t.name);
-        String out = "{PROJECT:{"+name+"},{"+description+"},{"+lastModified+"},{"+timeCreated+"},{"+nCats.toString()+"},{"+names.toString()+"},{"+ntags.toString()+"}}";
+        String out = "{PROJECT:{"+name+"},{"+description+"},{"+lastModified+"},{"+timeCreated+"},{"+nCats.toString()+"},{"+names.toString()+"},{"+nTags.toString()+"}}";
         return escape(out)+"\n";
     }
     public void save(String address){
         this.transmogrify();
-        Stringbuilder contentSB = new Stringbuilder();
+        StringBuilder contentSB = new StringBuilder();
         contentSB.append(this.toString());
         for(TaskTag tt:tags)
             contentSB.append(tt.toString());
@@ -118,6 +118,6 @@ public class Project {
         this.tags = null;
     }
     public boolean equals(Project other){
-        return name.equals(other.name)&&description.equals(other.description)&&categories.equal(other.categories)&&timeCreated==other.timeCreated&&lastModified==other.lastModified&&names.equals(other.names)&&tags.equals(other.tags);
+        return name.equals(other.name)&&description.equals(other.description)&&categories.equals(other.categories)&&timeCreated==other.timeCreated&&lastModified==other.lastModified&&names.equals(other.names)&&tags.equals(other.tags);
     }
 }
