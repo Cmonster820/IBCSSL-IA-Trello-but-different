@@ -4,10 +4,10 @@ import java.util.*;
 public class Task implements Comparable<Task> {
     protected String name;
     private String description;
-    private ArrayList<Task> dependencies;
+    protected ArrayList<Task> dependencies;
     private int estimatedTime; //hours
     private ArrayList<TaskTag> tags;
-    private TaskCategory category;
+    protected TaskCategory category;
     
     public Task(String name, String description, ArrayList<Task> dependencies, int estimatedTime, ArrayList<TaskTag> tags, TaskCategory category) {
         this.name = name;
@@ -41,7 +41,7 @@ public class Task implements Comparable<Task> {
         this.tags = tags;
         this.category = category;
     }
-    public Task(String name, String description, ArrayList<Task> dependencies, TaskCategory category) {
+    public Task(String name, String description, ArrayList<Task> dependencies, TaskCategory category, Boolean t) { //bool is to fix erasure issue w/ above
         this.name = name;
         this.description = description;
         this.dependencies = dependencies;
@@ -131,7 +131,7 @@ public class Task implements Comparable<Task> {
         this.name = name;
         description = null;
         dependencies = null;
-        estimatedTime = null;
+        estimatedTime = 0;
         tags = null;
         category = null;
     }
