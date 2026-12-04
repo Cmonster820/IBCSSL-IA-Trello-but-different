@@ -78,6 +78,7 @@ public class Project {
     private String escape(String in){
         return in.replace("\r\n", "[NEWLINE]").replace("\n", "[NEWLINE]");
     }
+    @Override
     public String toString(){
         ArrayList<String> nCats = new ArrayList<String>();
         for(TaskCategory c:categories)

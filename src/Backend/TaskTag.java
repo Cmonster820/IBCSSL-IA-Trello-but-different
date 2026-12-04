@@ -27,6 +27,7 @@ public class TaskTag implements Comparable<TaskTag> {
     private String escape(String in){
         return in.replace("\r\n", "[NEWLINE]").replace("\n", "[NEWLINE]");
     }
+    @Override
     public String toString(){
         return escape("{TAG:{"+name+"},{"+color+"}}")+"\n";
     }

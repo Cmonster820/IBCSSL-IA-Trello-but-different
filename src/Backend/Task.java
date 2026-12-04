@@ -117,6 +117,7 @@ public class Task implements Comparable<Task> {
     private String escape(String in){
         return in.replace("\r\n", "[NEWLINE]").replace("\n", "[NEWLINE]");
     }
+    @Override
     public String toString(){
         ArrayList<String> ndependencies = new ArrayList<String>();
         for(Task t:dependencies)

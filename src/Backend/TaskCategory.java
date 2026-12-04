@@ -1,4 +1,5 @@
-package Backend
+package Backend;
+
 import java.util.*;
 public class TaskCategory {
     protected String name;
@@ -13,7 +14,7 @@ public class TaskCategory {
     public TaskCategory(String name, Project p){
         this.name = name;
         this.p=p;
-        this.tasks = new ArrayList<Task>;
+        this.tasks = new ArrayList<Task>();
     }
     public void rename(String name){
         this.name = name;
@@ -28,13 +29,12 @@ public class TaskCategory {
         tasks.remove(ind);
     }
     public void addTask(Task task){
-        tasts.add(task);
+        tasks.add(task);
     }
-    private void escape(String in){
-        return in.replace("\r\n", "[NEWLINE]").replace("\n", "[NEWLINE]");
-    }
+    private String escape(String in) {return in.replace("\r\n", "[NEWLINE]").replace("\n", "[NEWLINE]");}
+    @Override
     public String toString(){
-        ArrayList<String> nTasks = new ArrayList<String>;
+        ArrayList<String> nTasks = new ArrayList<String>();
         for(Task t:tasks)
             nTasks.add(t.name);
         return escape("{CATEGORY:{"+name+"}}")+"\n";
