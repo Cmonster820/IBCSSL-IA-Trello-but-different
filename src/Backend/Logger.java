@@ -13,7 +13,7 @@ public class Logger {
 
     public void log(String thing){
         try {
-            Files.writeString(Path.of(path), thing+Instant.now().getEpochSecond());
+            Files.writeString(Path.of(path), "["+Instant.now().getEpochSecond()+"]"+thing);
         } catch (IOException e) {
             e.printStackTrace();
         }

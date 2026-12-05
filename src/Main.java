@@ -15,5 +15,8 @@ import Frontend.*;
 
 //temporarily here until I get around to doing the driver
 void main() {
-    IO.println("Hello and welcome!");
+    Logger logger = new Logger("logs/latest.log");
+    logger.log("Opening...");
+    long opened = Instant.now().getEpochSecond();
+
 }
