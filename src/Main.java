@@ -25,7 +25,7 @@ public class Main extends Application {
         Logger logger = new Logger("logs/latest.log");
         logger.log("Opening...");
         long opened = Instant.now().getEpochSecond();
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/IA Demo.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/IA Demo Home Page.fxml"));
         try {
             Parent root = loader.load();
             logger.log("FXML Loaded, generating window");
