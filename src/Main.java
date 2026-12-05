@@ -22,7 +22,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
-        Logger logger = new Logger("logs/latest.log");
+        Logger logger = new Logger("/logs/latest.log");
         logger.log("Opening...");
         long opened = Instant.now().getEpochSecond();
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/IA Demo Home Page.fxml"));
