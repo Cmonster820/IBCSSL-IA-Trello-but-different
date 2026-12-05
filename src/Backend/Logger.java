@@ -12,8 +12,10 @@ public class Logger {
     }
 
     public void log(String thing){
+        String payload = "["+Instant.now().getEpochSecond()+"]"+thing;
+        IO.println(payload);
         try {
-            Files.writeString(Path.of(path), "["+Instant.now().getEpochSecond()+"]"+thing);
+            Files.writeString(Path.of(path), payload);
         } catch (IOException e) {
             e.printStackTrace();
         }

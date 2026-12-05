@@ -12,11 +12,31 @@ import javafx.fxml.*;
 import Backend.*;
 import Frontend.*;
 
+import java.time.Instant;
 
-//temporarily here until I get around to doing the driver
-void main() {
-    Logger logger = new Logger("logs/latest.log");
-    logger.log("Opening...");
-    long opened = Instant.now().getEpochSecond();
+public class Main extends Application {
 
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    @Override
+    public void start(Stage stage) {
+        Logger logger = new Logger("logs/latest.log");
+        logger.log("Opening...");
+        long opened = Instant.now().getEpochSecond();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/IA Demo.fxml"));
+        try {
+            Parent root = loader.load();
+            logger.log("FXML Loaded, generating window");
+            Scene scene = new Scene(root, 1280, 720);
+            stage.setTitle("IA Thing");
+            stage.setScene(scene);
+            stage.show();
+            logger.log("Window generated");
+        } catch(Exception e) {
+            logger.log("Encountered exception while loading FXML: " + e);
+            System.exit(1);
+        }
+    }
 }
