@@ -10,7 +10,7 @@ import javafx.scene.layout.*;
 import javafx.stage.*;
 import javafx.fxml.*;
 import Backend.*;
-import Frontend.*;
+//import Frontend.*;
 
 import java.time.Instant;
 
@@ -36,7 +36,10 @@ public class Main extends Application {
             logger.log("Window generated");
         } catch(Exception e) {
             logger.log("Encountered exception while loading FXML: " + e);
-            System.exit(1);
+            endItAll(1);
         }
+    }
+    public static void endItAll(int status){
+        System.exit(status);
     }
 }
