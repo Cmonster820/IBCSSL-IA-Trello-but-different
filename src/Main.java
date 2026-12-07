@@ -42,7 +42,9 @@ public class Main extends Application {
         }
     }
     public ArrayList<FProject> loadProjects() {
-
+        ArrayList<FProject> out = new ArrayList<>();
+        out.add(new FProject("Test","This is the description it can be as long as necessary", 1796446800L,1796101200L));
+        return out;
     }
     public static void endItAll(int status){
         System.exit(status);
