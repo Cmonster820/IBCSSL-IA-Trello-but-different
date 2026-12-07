@@ -35,7 +35,9 @@ public class Main extends Application {
             stage.show();
             logger.log("Window generated");
             logger.log("Loading Projects...");
-
+            ArrayList<FProject> fprojects = loadProjects();
+            WelcomeController wC = loader.getController();
+            wC.makeStuffHappen(fprojects);
         } catch(Exception e) {
             logger.log("Encountered exception while loading FXML: " + e);
             endItAll(1);
