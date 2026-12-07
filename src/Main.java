@@ -11,8 +11,8 @@ import javafx.stage.*;
 import javafx.fxml.*;
 import Backend.*;
 import Frontend.*;
-
 import java.time.Instant;
+import java.util.*;
 
 public class Main extends Application {
 
@@ -34,10 +34,15 @@ public class Main extends Application {
             stage.setScene(scene);
             stage.show();
             logger.log("Window generated");
+            logger.log("Loading Projects...");
+
         } catch(Exception e) {
             logger.log("Encountered exception while loading FXML: " + e);
             endItAll(1);
         }
+    }
+    public ArrayList<FProject> loadProjects() {
+
     }
     public static void endItAll(int status){
         System.exit(status);

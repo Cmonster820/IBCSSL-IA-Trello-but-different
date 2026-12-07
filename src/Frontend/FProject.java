@@ -25,4 +25,11 @@ public class FProject {
         PLine = PLine.substring(PLine.indexOf("},{")+3);
         timeCreated = Long.parseLong(PLine.substring(0,PLine.indexOf("}")));
     }
+    public FProject(String name, String description, long lastModified, long timeCreated) {
+        this.name = name;
+        this.description=description;
+        this.lastModified=lastModified;
+        this.timeCreated=timeCreated;
+        this.path = null;
+    }
 }
