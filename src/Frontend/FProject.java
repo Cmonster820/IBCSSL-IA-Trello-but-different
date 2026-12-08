@@ -14,9 +14,9 @@ public class FProject {
 
     public FProject(String path) throws IOException {
         Path p = Path.of(path);
-        BufferedReader r = Files.newBufferedReader(p,StandardCharsets.UTF_8);
-        String PLine = r.readLine();
-        this.path = path;
+        BufferedReader r = Files.newBufferedReader(p,StandardCharsets.UTF_8);    //|ai made this
+        String PLine = r.readLine();                                             //|and this
+        this.path = path;                                                        //and nothing else
         name = PLine.substring(9,PLine.indexOf("}"));
         PLine = PLine.substring(PLine.indexOf("},{")+3);
         description = PLine.substring(0,PLine.indexOf("}"));
