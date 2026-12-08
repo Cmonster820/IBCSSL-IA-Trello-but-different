@@ -50,7 +50,7 @@ public class WelcomeController {
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(12,16,12,16));
         String dS = "-fx-background-color: #ffffff; -fx-border-color: #dcdcdc; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor:hand;";
-        String hS = "-fx-background-color: #eaeaea; -fx-border-color: #cacaca; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor:hand;";
+        String hS = "-fx-background-color: #e0e0e0; -fx-border-color: #cacaca; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor:hand;";
         card.setStyle(dS);
         card.setOnMouseEntered(e->card.setStyle(hS));
         card.setOnMouseExited(e->card.setStyle(dS));
