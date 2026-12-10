@@ -21,9 +21,9 @@ public class WelcomeController {
     private VBox ProjectContainer;
 
     public void makeStuffHappen(ArrayList<FProject> pList) { //I don't really know what to call this and by the time I do I won't be able to change it
-        for (FProject p:pList){
-            HBox card = createCard(p);
-            ProjectContainer.getChildren().add(card);
+        for (FProject p:pList){ //for every project in the project list
+            HBox card = createCard(p); //create the card in the list of cards
+            ProjectContainer.getChildren().add(card); //put the card into the list of cards
         }
     }
 
@@ -45,21 +45,21 @@ public class WelcomeController {
         VBox dB = new VBox(2,cL,mL); //date Box (dB) creation
         dB.setAlignment(Pos.CENTER_RIGHT); //formatting
         Region s = new Region(); //spacer
-        HBox.setHgrow(s,Priority.ALWAYS); 
-        HBox card = new HBox(10,nl,s,dB);
-        card.setAlignment(Pos.CENTER_LEFT);
-        card.setPadding(new Insets(12,16,12,16));
-        String dS = "-fx-background-color: #ffffff; -fx-border-color: #dcdcdc; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor:hand;";
-        String hS = "-fx-background-color: #e0e0e0; -fx-border-color: #cacaca; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor:hand;";
-        card.setStyle(dS);
-        card.setOnMouseEntered(e->card.setStyle(hS));
-        card.setOnMouseExited(e->card.setStyle(dS));
-        Tooltip tt = new Tooltip(p.description);
-        tt.setShowDelay(Duration.millis(250));
-        tt.setWrapText(true);
-        tt.setMaxWidth(300);
-        Tooltip.install(card,tt);
-        //card.setOnMouseClicked(e->openProject(p));
+        HBox.setHgrow(s,Priority.ALWAYS); //formatting
+        HBox card = new HBox(10,nl,s,dB); //actual project card
+        card.setAlignment(Pos.CENTER_LEFT); //formatting
+        card.setPadding(new Insets(12,16,12,16)); //formatting
+        String dS = "-fx-background-color: #ffffff; -fx-border-color: #dcdcdc; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor:hand;"; //default style
+        String hS = "-fx-background-color: #e0e0e0; -fx-border-color: #cacaca; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor:hand;"; //hover style
+        card.setStyle(dS); //self-explanatory
+        card.setOnMouseEntered(e->card.setStyle(hS)); //hovering change background
+        card.setOnMouseExited(e->card.setStyle(dS)); //not hovering change back
+        Tooltip tt = new Tooltip(p.description); //tooltip
+        tt.setShowDelay(Duration.millis(250)); //delay to show tooltip
+        tt.setWrapText(true); //wrap text in tooltip
+        tt.setMaxWidth(300); //maximum width, might set to some more calculated number I don't know
+        Tooltip.install(card,tt); //put the tooltip on the card
+        //card.setOnMouseClicked(e->openProject(p)); //open project when card clicked
         return card;
     }
 }
