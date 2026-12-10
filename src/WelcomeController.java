@@ -28,24 +28,24 @@ public class WelcomeController {
     }
 
     private HBox createCard(FProject p) {
-        Label nl = new Label(p.name);
-        nl.setStyle("-fx-font-size: 16px; -fx-text-fill: #000000; -fx-font-weight: bold;");
-        Instant cI = Instant.ofEpochSecond(p.timeCreated);
-        ZonedDateTime cDT = cI.atZone(ZoneId.systemDefault());
-        DateTimeFormatter cF = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z"); //none of this is from ai but I don't entirely understand it either
-        String cD = cDT.format(cF);
-        Instant lMI = Instant.ofEpochSecond(p.lastModified);
-        ZonedDateTime lMDT = lMI.atZone(ZoneId.systemDefault());
-        DateTimeFormatter lMF = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");
+        Label nl = new Label(p.name); //make name label (nl)
+        nl.setStyle("-fx-font-size: 16px; -fx-text-fill: #000000; -fx-font-weight: bold;"); //set style of nl
+        Instant cI = Instant.ofEpochSecond(p.timeCreated); //turn unix timestamp into Instant
+        ZonedDateTime cDT = cI.atZone(ZoneId.systemDefault()); //I actually have no idea what this does other than get the timezone
+        DateTimeFormatter cF = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");  //make a dateTimeFormatter
+        String cD = cDT.format(cF); //turn cDT into a string with the above formatter
+        Instant lMI = Instant.ofEpochSecond(p.lastModified); //turn lastModified into an instant
+        ZonedDateTime lMDT = lMI.atZone(ZoneId.systemDefault()); //everything from here until otherwise stated is the same as for Created
+        DateTimeFormatter lMF = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z"); 
         String lMD = lMDT.format(lMF);
-        Label cL = new Label("Created: "+cD);
-        Label mL = new Label("Modified: "+lMD);
-        cL.setStyle("-fx-font-size: 12px; -fx-text-fill: #000000;");
-        mL.setStyle("-fx-font-size: 12px; -fx-text-fill: #000000;");
-        VBox dB = new VBox(2,cL,mL);
-        dB.setAlignment(Pos.CENTER_RIGHT);
-        Region s = new Region();
-        HBox.setHgrow(s,Priority.ALWAYS);
+        Label cL = new Label("Created: "+cD); //ok I'm otherwise stating, this line creates a label for the created date
+        Label mL = new Label("Modified: "+lMD); //this does the same as previous for last modified
+        cL.setStyle("-fx-font-size: 12px; -fx-text-fill: #000000;"); //styling
+        mL.setStyle("-fx-font-size: 12px; -fx-text-fill: #000000;"); //styling
+        VBox dB = new VBox(2,cL,mL); //date Box (dB) creation
+        dB.setAlignment(Pos.CENTER_RIGHT); //formatting
+        Region s = new Region(); //spacer
+        HBox.setHgrow(s,Priority.ALWAYS); 
         HBox card = new HBox(10,nl,s,dB);
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(12,16,12,16));
