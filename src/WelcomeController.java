@@ -20,7 +20,7 @@ public class WelcomeController {
     @FXML
     private VBox ProjectContainer;
 
-    public void makeStuffHappen(ArrayList<FProject> pList) {
+    public void makeStuffHappen(ArrayList<FProject> pList) { //I don't really know what to call this and by the time I do I won't be able to change it
         for (FProject p:pList){
             HBox card = createCard(p);
             ProjectContainer.getChildren().add(card);
