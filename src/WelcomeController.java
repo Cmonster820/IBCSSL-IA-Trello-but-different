@@ -8,6 +8,7 @@ import javafx.scene.control.skin.*;
 import javafx.application.*;
 import javafx.scene.layout.*;
 import javafx.util.Duration;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 import java.time.Instant;
@@ -30,7 +31,7 @@ public class WelcomeController {
     private HBox createCard(FProject p) {
         Label nl = new Label(p.name); //make name label (nl)
         nl.setStyle("-fx-font-size: 16px; -fx-text-fill: #000000; -fx-font-weight: bold;"); //set style of nl
-        Instant cI = Instant.ofEpochSecond(p.timeCreated); //turn unix timestamp into Instant
+        Instant cI = Instant.ofEpochSecond(p.timeCreated); //turn Unix timestamp into Instant
         ZonedDateTime cDT = cI.atZone(ZoneId.systemDefault()); //I actually have no idea what this does other than get the timezone
         DateTimeFormatter cF = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");  //make a dateTimeFormatter
         String cD = cDT.format(cF); //turn cDT into a string with the above formatter
@@ -46,7 +47,7 @@ public class WelcomeController {
         dB.setAlignment(Pos.CENTER_RIGHT); //formatting
         Region s = new Region(); //spacer
         HBox.setHgrow(s,Priority.ALWAYS); //formatting
-        HBox card = new HBox(10,nl,s,dB); //actual project card
+        HBox card = new HBox(10, nl, s, dB); //actual project card
         card.setAlignment(Pos.CENTER_LEFT); //formatting
         card.setPadding(new Insets(12,16,12,16)); //formatting
         String dS = "-fx-background-color: #ffffff; -fx-border-color: #dcdcdc; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor:hand;"; //default style
