@@ -112,7 +112,7 @@ public class Reconstructor {
             cats.get(nCat).addTask(t);
         }
     }
-
+    
     private void linkTasks(){
         for(Task t:tasks.values())
             for(int i = 0; i<t.dependencies.size(); i++)
