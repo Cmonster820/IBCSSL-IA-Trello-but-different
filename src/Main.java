@@ -29,7 +29,8 @@ public class Main extends Application {
         try {
             Parent root = loader.load(); //load FXML
             logger.log("FXML Loaded, generating window");
-            Scene scene = new Scene(root, 1280, 720); 
+            Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+            Scene scene = new Scene(root, bounds.getWidth(), bounds.getHeight()); 
             stage.setTitle("IA Thing"); //I don't actually know what the purpose of this is but the thing said to have it here
             stage.setScene(scene); //set the window to show the scene
             stage.show(); //show the window
